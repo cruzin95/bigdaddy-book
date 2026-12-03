@@ -28,7 +28,7 @@
 // portal.html.
 // ═══════════════════════════════════════════════════════════════════════
 
-const APP_VERSION = '2.7.2';
+const APP_VERSION = '2.8.0';
 
 const APP_CONFIG = (function () {
 
@@ -149,6 +149,11 @@ const APP_CONFIG = (function () {
     ],
     includedHours: 4,   // hours of bar service included in the base rate
     extraHourRate: 75,  // $/hr beyond includedHours -- deliberately modest; the curve carries scale, not this
+    // Each extra show day is charged at this share of the whole computed base
+    // (curve x weekday multiplier + extra hours). Day 1 is full price. The
+    // curve was calibrated on a real 2-day festival invoice whose $25k base
+    // was the 2-day total, so a flat per-day price would overcharge.
+    extraDayRate: 0.5,
     loadInRate: 60,      // $/hr for rig setup & breakdown
     dayMultipliers: { 5: 1.15, 6: 1.20 }, // Fri/Sat surge
     // License / permit assistance, only charged when the client needs
